@@ -1,0 +1,14 @@
+{% from 'components.html' import visitor_map_link %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Visitor map · {{ name }}</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="visitor-map-page">
+  {{ visitor_map_link(visitor_map) }}
+</body>
+</html>

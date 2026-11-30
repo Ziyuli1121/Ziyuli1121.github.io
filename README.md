@@ -1,14 +1,16 @@
 # Ziyu Li
 
-Source for [Ziyu Li's personal website](https://ziyuli1121.github.io/), built with Jekyll and the al-folio theme.
+The source for [Ziyu Li's personal website](https://ziyuli1121.github.io/). A Python build generates static HTML and CSS for GitHub Pages.
 
 ## Local Development
 
 ```sh
-docker compose up
+python3 -m venv _redesign/.venv
+_redesign/.venv/bin/python -m pip install -r _redesign/requirements.txt
+_redesign/.venv/bin/python _redesign/build.py --serve 4173
 ```
 
-Open <http://127.0.0.1:8080/>.
+Open <http://127.0.0.1:4173/>. GitHub Actions builds the same site and publishes `_redesign/dist` to the `gh-pages` branch.
 
 ## Content Map
 

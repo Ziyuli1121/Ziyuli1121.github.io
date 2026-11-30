@@ -6,59 +6,37 @@ on:
       - master
       - main
     paths:
+      - ".github/workflows/deploy.yml"
+      - "_redesign/**"
+      - "_config.yml"
+      - "_bibliography/**"
+      - "_data/**"
+      - "_layouts/about.liquid"
+      - "_news/**"
+      - "_pages/**"
+      - "_posts/**"
       - "assets/**"
-      - "bin/**"
-      - "_sass/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
-      - "Gemfile"
-      - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
-      - "!CONTRIBUTING.md"
-      - "!CUSTOMIZE.md"
-      - "!FAQ.md"
-      - "!INSTALL.md"
-      - "!README.md"
+      - "bin/verify_cv.py"
+      - "RESUME.markdown"
+      - "RESUME.pdf"
   pull_request:
     branches:
       - master
       - main
     paths:
+      - ".github/workflows/deploy.yml"
+      - "_redesign/**"
+      - "_config.yml"
+      - "_bibliography/**"
+      - "_data/**"
+      - "_layouts/about.liquid"
+      - "_news/**"
+      - "_pages/**"
+      - "_posts/**"
       - "assets/**"
-      - "bin/**"
-      - "_sass/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
-      - "Gemfile"
-      - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
-      - "!CONTRIBUTING.md"
-      - "!CUSTOMIZE.md"
-      - "!FAQ.md"
-      - "!INSTALL.md"
-      - "!README.md"
+      - "bin/verify_cv.py"
+      - "RESUME.markdown"
+      - "RESUME.pdf"
   workflow_dispatch:
 
 permissions:
@@ -70,36 +48,23 @@ concurrency:
 
 jobs:
   deploy:
-    # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: Verify CV provenance
-        run: python3 bin/verify_cv.py
-      - name: Setup Ruby 💎
-        uses: ruby/setup-ruby@v1
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          ruby-version: "3.3.5"
-          bundler-cache: true
-      - name: Update _config.yml ⚙️
-        uses: fjogeleit/yaml-update-action@main
-        with:
-          commitChange: false
-          valueFile: "_config.yml"
-          propertyPath: "giscus.repo"
-          value: ${{ github.repository }}
-      - name: Install and Build 🔧
-        run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          export JEKYLL_ENV=production
-          bundle exec jekyll build
-      - name: Purge unused CSS 🧹
-        run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
-      - name: Deploy 🚀
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: _redesign/requirements.txt
+      - name: Install build dependencies
+        run: python -m pip install -r _redesign/requirements.txt
+      - name: Build static site and verify CV
+        run: python _redesign/build.py
+      - name: Publish to GitHub Pages
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: _site
+          branch: gh-pages
+          folder: _redesign/dist

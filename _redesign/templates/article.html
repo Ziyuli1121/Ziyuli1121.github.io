@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="parent-link" href="{{ parent[1] }}">{{ parent[0] }}</a>
+<article lang="{{ content_lang }}" class="article"><h1>{{ title }}</h1><div class="prose">{{ body }}</div></article>
+{% endblock %}

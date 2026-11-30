@@ -1,0 +1,70 @@
+{% from 'components.html' import photo, visitor_map_link %}
+{% set names = name.split(' ', 1) %}
+{% set wordmark %}<b>{{ names[0] }}</b>{% if names|length > 1 %} {{ names[1] }}{% endif %}{% endset %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>{% if url != '/' %}{{ title }} · {% endif %}{{ name }}</title>
+  <meta name="author" content="{{ name }}">
+  <meta name="description" content="{{ description if url == '/' else title ~ ' · ' ~ name }}">
+  <meta property="og:title" content="{{ name if url == '/' else title ~ ' · ' ~ name }}">
+  <meta property="og:description" content="{{ description if url == '/' else title ~ ' · ' ~ name }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ origin }}{{ url }}">
+  <link rel="canonical" href="{{ origin }}{{ url }}">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ name }}">
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;{{ icon }}&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="stylesheet" href="/static/site.css">
+  <script defer src="/static/site.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body id="top" class="{% if url == '/' %}home{% else %}inner{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="frame">
+    <header class="topbar">
+      <a class="mobile-name" href="/">{{ wordmark }}</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {% for label, link in nav %}<a href="{{ link }}" {% if link == active %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          {% for label, link in nav %}<a href="{{ link }}" {% if link == active %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+          <a href="{{ cv_url }}">CV</a>
+        </nav>
+      </details>
+    </header>
+    <aside class="profile" aria-label="Profile and contact">
+      <a class="portrait" href="/" aria-label="{{ name }} homepage">{{ photo(portrait, name, '(max-width: 720px) 100px, 184px', true) }}</a>
+      <div class="identity">
+        <a class="profile-name" href="/">{{ wordmark }}</a>
+        <p class="role">PhD Student</p>
+        <p class="affiliation">The Chinese University of Hong Kong</p>
+      </div>
+      <div class="contacts">
+        <ul class="contact-links" aria-label="Contact links">
+          {% for icon, label, href in contacts %}
+          <li><a href="{{ href }}" aria-label="{{ label }}" title="{{ label }}">
+            <svg width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><use href="/static/contact-icons.svg#{{ icon }}"></use></svg>
+          </a></li>
+          {% endfor %}
+        </ul>
+        <a class="cv-link" href="{{ cv_url }}"><span class="document-icon" aria-hidden="true"></span>CV</a>
+      </div>
+      {% if visitor_map is defined and visitor_map %}
+        {{ visitor_map_link(visitor_map, width=200, height=122) }}
+      {% endif %}
+    </aside>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    <footer class="footer"><span>© {{ year }} {{ name }}</span><a href="#top">Back to top</a></footer>
+  </div>
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-caption">
+    <button type="button" class="close" data-close aria-label="Close image">×</button>
+    <figure><img id="expanded-image" alt=""><figcaption id="image-caption"></figcaption></figure>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% macro photo(image, alt, sizes, eager=false) -%}
+<picture>
+  {% if image.srcset %}<source type="image/webp" srcset="{{ image.srcset }}" sizes="{{ sizes }}">{% endif %}
+  <img src="{{ image.src }}" alt="{{ alt }}" {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
+       loading="{{ 'eager' if eager else 'lazy' }}" decoding="async">
+</picture>
+{%- endmacro %}
+
+{% macro zoom(image, alt, sizes, eager=false) -%}
+<a class="figure-link" href="{{ image.src }}" data-zoom="{{ alt }}" aria-label="Enlarge image for {{ alt }}">
+  {{ photo(image, alt, sizes, eager) }}
+</a>
+{%- endmacro %}
+
+{% macro visitor_map_link(widget, width=480, height=258) -%}
+<a id="visitor-map" class="visitor-map-link" href="{{ widget.stats_url }}" aria-label="Visitor statistics for {{ name }}’s homepage" target="_blank" rel="noopener">
+  <img src="https://mapmyvisitors.com/map.png?d={{ widget.widget_key }}&amp;cl=ffffff&amp;w={{ width }}"
+       width="{{ width }}" height="{{ height }}" decoding="async" alt="Map of visits to {{ name }}’s homepage">
+</a>
+{%- endmacro %}
+
+{% macro authors(people) -%}
+{% for person in people %}{% if not loop.first %}, {% endif %}{% if person.own %}<strong>{{ person.name }}</strong>{% else %}{{ person.name }}{% endif %}{% if person.mark %}<sup>{{ person.mark }}</sup>{% endif %}{% endfor %}
+{%- endmacro %}
+
+{% macro news_list(items) -%}
+<ul class="dated-list">
+  {% for item in items %}
+  <li><a class="news-date" href="{{ item.url }}"><time datetime="{{ item.day.isoformat() }}">{{ item.day.strftime("%b %d, %Y") }}</time></a>
+    <div>{% if item.inline %}{{ item.body }}{% else %}<a href="{{ item.url }}">{{ item.title }}</a>{% endif %}</div></li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro project(item) -%}
+<article class="project-entry">
+  {% if item.picture %}<div class="project-figure">{{ zoom(item.picture, item.title, '(max-width: 560px) 36vw, 160px') }}</div>{% endif %}
+  <div class="entry-copy">
+    <p class="metadata">{{ item.year }}{% if item.institution %}<span class="dot" aria-hidden="true">·</span>{{ item.institution }}{% endif %}</p>
+    <h3>{{ item.title }}</h3>
+    {% if item.get("description") %}
+    <details class="project-details"><summary>Project details</summary><ul>{% for point in item.description %}<li>{{ point }}</li>{% endfor %}</ul></details>
+    {% endif %}
+    {% if item.get("links") or item.get("url") %}
+    <ul class="resource-links" aria-label="Project resources">
+      {% for link in item.get("links", []) %}<li><a href="{{ link.url }}">{{ link.name }}</a></li>{% endfor %}
+      {% if not item.get("links") %}<li><a href="{{ item.url }}">Project</a></li>{% endif %}
+    </ul>
+    {% endif %}
+  </div>
+</article>
+{%- endmacro %}

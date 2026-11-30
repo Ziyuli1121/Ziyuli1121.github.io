@@ -29,6 +29,8 @@ nav_order: 3
         </audio>
       </div>
 
+      <p>My favorite singer is <a href="https://www.youtube.com/@JingfeiChen" target="_blank" rel="external nofollow noopener">Jingfei Chen (陈婧霏)</a>.</p>
+
       <p>I like reading poetry. My favorite poet is Luo Yihe (骆一禾).</p>
 
       <p>My favorite movie is Kaili Blues (路边野餐). Feel free to watch <a href="https://weibo.com/tv/show/1034:4669011594772597?from=old_pc_videoshow&mark_id=999_reallog_mark_ad%3A999%7CWeiboADNatural" target="_blank" rel="external nofollow noopener">A short clip appreciation</a> I made for this film four years ago.</p>

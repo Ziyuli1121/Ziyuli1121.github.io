@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% from 'components.html' import news_list %}
+{% block content %}
+<h1>News</h1>
+{{ news_list(news) }}
+{% endblock %}

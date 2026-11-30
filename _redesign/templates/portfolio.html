@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'components.html' import project %}
+{% block content %}
+<h1 class="visually-hidden">{{ title }}</h1>
+<section id="projects">
+  <h2>Projects</h2>
+  {% for item in projects[:2] %}{{ project(item) }}{% endfor %}
+  {% if projects|length > 2 %}
+  <details class="more-projects">
+    <summary><span class="when-closed">Show {{ projects|length - 2 }} more projects</span><span class="when-open">Show fewer projects</span></summary>
+    {% for item in projects[2:] %}{{ project(item) }}{% endfor %}
+  </details>
+  {% endif %}
+</section>
+<section class="section" id="honors">
+  <h2>Honors &amp; awards</h2>
+  <ul class="dated-list honors">{% for item in honors %}<li><span class="date">{{ item.year }}</span><span>{{ item.title }}</span></li>{% endfor %}</ul>
+</section>
+{% endblock %}

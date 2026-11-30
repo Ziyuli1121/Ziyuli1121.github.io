@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from 'components.html' import authors, news_list, zoom %}
+{% block content %}
+<section class="intro">
+  <h1>About me</h1>
+  <div class="bio prose">{{ bio }}</div>
+</section>
+{% if papers %}
+<section class="section publications" id="publications" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">Selected publications</h2>
+  {% for paper in papers %}
+  <article class="publication" id="{{ paper.key }}">
+    <div class="entry-copy">
+      <p class="venue">{{ paper.venue }}</p>
+      <h3>{{ paper.title }}</h3>
+      {% set remaining_authors = paper.authors|length - author_limit %}
+      <div class="author-line">
+        {% if remaining_authors > 0 %}
+        <span class="author-preview">{{ authors(paper.authors[:author_limit]) }}, </span>
+        <details class="more-authors">
+          <summary><span class="when-closed">{{ remaining_authors }} more {{ 'author' if remaining_authors == 1 else 'authors' }}</span><span class="when-open">Show fewer authors</span></summary>
+          <p>{{ authors(paper.authors) }}</p>
+        </details>
+        {% else %}
+        {{ authors(paper.authors) }}
+        {% endif %}
+      </div>
+      {% if paper.links %}<ul class="resource-links" aria-label="Publication resources">{% for label, link in paper.links %}<li><a href="{{ link }}">{{ label }}</a></li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% if paper.image %}<div class="paper-figure">{{ zoom(paper.image, paper.title, '(max-width: 560px) 46vw, 174px', true) }}</div>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% if news %}
+<section class="section" aria-labelledby="news-heading">
+  <div class="section-heading"><h2 id="news-heading">News</h2><a class="section-link" href="/news/">All news</a></div>
+  <div class="news-scroll" {% if news|length > 3 %}tabindex="0" role="region" aria-label="Recent news, scroll for more"{% endif %}>{{ news_list(news) }}</div>
+</section>
+{% endif %}
+{% if quote %}<p class="quote">{{ quote }}</p>{% endif %}
+{% endblock %}

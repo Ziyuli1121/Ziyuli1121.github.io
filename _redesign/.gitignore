@@ -1,0 +1,6 @@
+dist/
+.venv/
+.image-cache/
+.build-*/
+.build.lock
+__pycache__/

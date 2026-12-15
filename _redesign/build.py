@@ -63,6 +63,25 @@ def static_fragment(path, year):
     return metadata, fragment
 
 
+def format_notes(writing):
+    """Show a shared year once, keeping the full date in every row for screen readers."""
+    section = writing.select_one(".notes-section")
+    dates = section.select(".blogs-list th")
+    parts = [re.fullmatch(r"(.+), (\d{4})", cell.get_text(strip=True)) for cell in dates]
+    if not all(parts) or len({part[2] for part in parts}) != 1:
+        return Markup(str(section))
+
+    label = writing.new_tag("span", attrs={"class": "notes-year", "aria-hidden": "true"})
+    label.string = parts[0][2]
+    section.h2.insert_after(label)
+    for cell, part in zip(dates, parts):
+        cell.string = part[1]
+        suffix = writing.new_tag("span", attrs={"class": "visually-hidden"})
+        suffix.string = ", " + part[2]
+        cell.append(suffix)
+    return Markup(str(section))
+
+
 def citation_text(key, entry, authors):
     """Keep site presentation fields and contribution markers out of exported citations."""
     keys = ("title", "journal", "booktitle", "year", "volume", "number", "pages",
@@ -221,7 +240,7 @@ def render_site(output):
          visitor_map=visitor_map)
     page("/portfolio/", "portfolio.html", "Portfolio", "/portfolio/", projects=projects, honors=cv["Honors and Awards"])
     page(writing_meta["permalink"], "writing.html", writing_meta["title"], "/blogs/",
-         notes=Markup(str(writing.select_one(".notes-section"))), interests=Markup(str(writing.select_one(".interests-section"))))
+         notes=format_notes(writing), interests=Markup(str(writing.select_one(".interests-section"))))
     page(poem_meta["permalink"], "article.html", poem_meta["title"], "/blogs/", body=Markup(str(poem)),
          parent=("Writing / Notes", "/blogs/"), content_lang="zh-Hans")
     page("/news/", "news.html", "News", news=news)

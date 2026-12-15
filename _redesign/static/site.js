@@ -21,11 +21,18 @@ document.querySelectorAll("dialog").forEach(dialog => {
 });
 imageDialog.addEventListener("close", () => expanded.removeAttribute("src"));
 
-const menu = document.querySelector(".mobile-menu");
-document.addEventListener("click", event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
-menu.addEventListener("keydown", event => {
-  if (event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); }
-});
+const visitors = document.querySelector(".visitors");
+if (visitors) {
+  document.addEventListener("click", event => {
+    if (visitors.open && !visitors.contains(event.target)) visitors.open = false;
+  });
+  visitors.addEventListener("keydown", event => {
+    if (event.key === "Escape" && visitors.open) {
+      visitors.open = false;
+      visitors.querySelector("summary").focus();
+    }
+  });
+}
 const progress = document.querySelector(".reading-progress");
 function updateProgress() {
   const length = root.scrollHeight - root.clientHeight;

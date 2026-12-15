@@ -29,7 +29,7 @@ nav_order: 3
         </audio>
       </div>
 
-      <p>My favorite singer is <a href="https://www.youtube.com/@JingfeiChen" target="_blank" rel="external nofollow noopener">Jingfei Chen (陈婧霏)</a>.</p>
+      <p>My favorite singer is <a class="jingfei" href="https://www.youtube.com/@JingfeiChen" target="_blank" rel="external nofollow noopener">Jingfei Chen (<span lang="zh-Hans">陈婧<span class="fei">霏</span></span>)</a>.</p>
 
       <p>My favorite poet is Luo Yihe (骆一禾).</p>
 

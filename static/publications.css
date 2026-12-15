@@ -1,23 +1,14 @@
 .publication-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
 .author-key { color: var(--muted); font-size: .77rem; }
 .author-key span { margin-left: .7rem; white-space: nowrap; }
-.publication:has(.diagram) { grid-template-columns: 11.5rem minmax(0, 1fr); }
-.publication { margin-top: 1.35rem; }
-.publication + .publication { margin-top: 1.65rem; }
-.publication h3 { font-size: 1.06rem; font-weight: 500; line-height: 1.37; }
 .publication h3 a { color: inherit; text-decoration: none; }
 .publication h3 a:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; }
-.venue { color: var(--link); font-style: italic; font-size: .9rem; margin-bottom: .15rem; }
+.venue { color: var(--link); font-weight: 500; }
 .author-line { font-size: .925rem; margin-top: .28rem; line-height: 1.6; color: var(--muted); }
 .author-name { white-space: nowrap; }
 .author-name strong { color: var(--body); font-weight: 500; }
-.paper-summary { margin-top: .4rem; font-size: .95rem; line-height: 1.5; }
-.publication .resource-links { margin-top: .45rem; }
-.copy-citation {
-  padding: 0; color: var(--link); text-underline-offset: .19em;
-  text-decoration: underline color-mix(in srgb, var(--link) 43%, transparent);
-}
-.copy-citation:hover { text-decoration-color: currentColor; }
+.paper-summary { margin-top: .4rem; font-size: .95rem; line-height: 1.5; text-wrap: pretty; }
+.copy-citation { padding: 0; color: var(--link); }
 .copy-citation svg { vertical-align: -.14em; }
 .citation-source:not([hidden]) { display: inline; }
 .citation-source summary { display: inline list-item; }
@@ -30,10 +21,10 @@
   font: .875rem/1.45 monospace; color: var(--body); resize: vertical;
 }
 
-.diagram { width: 100%; padding: 0; border: 1px solid var(--line); border-radius: .3rem; margin-top: .2rem; }
-.diagram:is(:hover, :focus-visible) { border-color: #a8b8be; }
-.diagram svg { display: block; width: 100%; fill: var(--body); font: 400 11.5px Roboto, sans-serif; }
-.diagram .caption { fill: var(--muted); font-size: 11px; }
+.diagram { padding: 0; border-radius: .25rem; background: var(--wash); }
+.diagram:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--link) 7%, var(--paper)); }
+.diagram svg { display: block; width: 100%; fill: var(--body); font: 400 12.5px Roboto, sans-serif; }
+.diagram .caption { fill: var(--muted); font-size: 12px; }
 .diagram .guide { stroke: var(--line); stroke-dasharray: 3 3; }
 .diagram .rail { fill: none; stroke: #a8b8be; }
 .diagram .full { fill: var(--link); }
@@ -64,13 +55,6 @@
     to { transform: scale(2.4); opacity: 0; }
   }
 }
-@media (min-width: 721px) and (max-width: 890px) {
-  .publication:has(.diagram) { grid-template-columns: 10.25rem minmax(0, 1fr); }
-}
-@media (max-width: 890px) {
-  .publication .resource-links li + li::before { padding-inline: .29rem; }
-}
 @media (max-width: 560px) {
-  .publication .diagram { width: min(100%, 12rem); }
   .publication h3 { text-wrap: balance; }
 }

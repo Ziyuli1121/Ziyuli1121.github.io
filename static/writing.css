@@ -1,3 +1,8 @@
+.notes-section h2 { display: inline; }
+.notes-year { margin-left: 1rem; font-size: .9rem; color: var(--muted); }
+.notes-year + .blogs-list th { width: clamp(4.1rem, 8vw, 5rem) !important; }
+.blogs-list .blog-title { color: var(--ink); font-size: 1.055rem; text-decoration: none; text-wrap: pretty; }
+.blogs-list .blog-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; }
 .interests-more > summary { list-style: none; padding-block: .575rem; margin-block: -.575rem; }
 .interests-more > summary::-webkit-details-marker { display: none; }
 .interests-more > summary h2 { display: flex; align-items: center; gap: .5rem; }

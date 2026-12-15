@@ -17,7 +17,10 @@
 <link href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;⚛️&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
 <link href="/static/site.css" rel="stylesheet"/>
 <script defer="" src="/static/site.js"></script>
-<script src="/static/jingfei.js" type="module"></script></head>
+<link href="/static/writing.css" rel="stylesheet"/>
+<script src="/static/jingfei.js" type="module"></script>
+<script src="/static/piano.js" type="module"></script>
+</head>
 <body class="inner" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div aria-hidden="true" class="reading-progress"></div>
@@ -100,32 +103,43 @@
 </div>
 </div>
 </section><section class="interests-section">
-<h2>Interests</h2>
-<p class="interests-section__intro">A few things outside research.</p>
 <details class="interests-more">
 <summary>
-<span class="interests-more__label interests-more__label--closed">More</span>
-<span class="interests-more__label interests-more__label--open">Show less</span>
-<span aria-hidden="true" class="interests-more__chevron"></span>
+<h2>Interests<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16">
+<path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg></h2>
 </summary>
 <div class="interests-more__content">
 <p>I have been playing the piano for over <span id="piano-years">17</span> years. My favorite pianist is the legendary <a href="https://www.youtube.com/watch?v=5V8XazLfPWk" rel="external nofollow noopener" target="_blank">Martha Argerich</a>. I am also inspired by contemporary composer <a href="https://www.youtube.com/watch?v=lwpR1_7RDZA" rel="external nofollow noopener" target="_blank">Andy Zhan</a>.</p>
-<p>Feel free to listen to me play one of my favorite piano pieces.</p>
+<p>Here’s a recording of me playing one of my favorite pieces.</p>
 <div class="audio-player">
-<p class="audio-player__title"></p>
-<audio controls="" controlslist="nodownload" id="piano-audio" preload="none" src="/assets/audio/piano.mp3">
-<source src="/assets/audio/piano.mp3" type="audio/mpeg"/>
+<audio aria-label="Piano performance by Ziyu Li" controls="" controlslist="nodownload" id="piano-audio" preload="none" src="/assets/audio/piano.mp3">
           Your browser does not support the audio element.
         </audio>
 </div>
 <p>My favorite singer is <a class="jingfei" href="https://www.youtube.com/@JingfeiChen" rel="external nofollow noopener" target="_blank">Jingfei Chen (<span lang="zh-Hans">陈婧<span class="fei">霏</span></span>)</a>.</p>
 <p>My favorite poet is Luo Yihe (骆一禾).</p>
-<p>My favorite movie is Kaili Blues (路边野餐). Feel free to watch <a href="https://weibo.com/tv/show/1034:4669011594772597?from=old_pc_videoshow&amp;mark_id=999_reallog_mark_ad%3A999%7CWeiboADNatural" rel="external nofollow noopener" target="_blank">A short clip appreciation</a> I made for this film four years ago.</p>
+<p>My favorite film is <a aria-label="Kaili Blues (路边野餐), poems from the film" href="/blogs/kaili-blues-poetry/">Kaili Blues (路边野餐)</a>. I made <a href="https://weibo.com/tv/show/1034:4669011594772597?from=old_pc_videoshow&amp;mark_id=999_reallog_mark_ad%3A999%7CWeiboADNatural" rel="external nofollow noopener" target="_blank">this short tribute</a> to it four years ago.</p>
 <p>I reached Master rank (about the top 0.5%) on League of Legends.</p>
 <p>You might also find me on the soccer field.</p>
 </div>
 </details>
 </section></div>
+<template id="piano-controls">
+<div aria-label="Piano performance by Ziyu Li" class="piano" role="group">
+<button aria-controls="piano-audio" aria-label="Play piano recording" class="piano-toggle" type="button">
+<svg aria-hidden="true" height="36" viewbox="0 0 36 36" width="36">
+<circle cx="18" cy="18" fill="none" r="16.5" stroke="currentColor"></circle>
+<path class="play" d="M14.2 11.2 25 18 14.2 24.8Z"></path>
+<path class="pause" d="M13 12h3.5v12H13zm6.5 0H23v12h-3.5z"></path>
+</svg>
+</button>
+<div class="piano-track">
+<input aria-label="Seek in piano recording" max="189" min="0" step="1" type="range" value="0"/>
+</div>
+<span aria-hidden="true" class="piano-time"><span class="elapsed">0:00</span> / <span class="duration">3:09</span></span>
+</div>
+</template>
 </main>
 <footer class="footer"><span>© 2026 Ziyu Li</span><a href="#top">Back to top</a></footer>
 </div>

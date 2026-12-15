@@ -1,0 +1,40 @@
+{% macro paper_figure(diagram) -%}
+{% if diagram == "schedule" %}
+<button type="button" class="paper-figure diagram schedule" aria-label="Animate how compute and reuse times merge into one sampling schedule">
+  <svg viewBox="0 0 180 120" aria-hidden="true" focusable="false">
+    <circle cx="17" cy="19" r="4" class="full"></circle>
+    <text x="27" y="23">Compute</text>
+    <circle cx="120" cy="19" r="3.5" class="cached"></circle>
+    <text x="130" y="23">Reuse</text>
+    <path class="guide" d="M17 35V85 M163 35V85"></path>
+    <g class="compute-times">
+      <path class="rail" d="M17 60H163"></path>
+      {% for x in [17, 51, 94, 143] %}<circle class="full" cx="{{ x }}" cy="60" r="4"></circle>{% endfor %}
+    </g>
+    <g class="reuse-times">
+      <path class="rail" d="M17 60H163"></path>
+      {% for x in [33, 64, 77, 112, 128, 154] %}<circle class="cached" cx="{{ x }}" cy="60" r="3.5"></circle>{% endfor %}
+    </g>
+    <g class="caption" text-anchor="middle">
+      <text x="17" y="105">0</text><text x="90" y="105">Sampling progress</text><text x="163" y="105">1</text>
+    </g>
+  </svg>
+</button>
+{% elif diagram == "solver" %}
+<button type="button" class="paper-figure diagram solver" aria-label="Animate how parallel gradient estimates combine into one solver step">
+  <svg viewBox="0 0 180 120" aria-hidden="true" focusable="false">
+    <text x="90" y="23" text-anchor="middle">Parallel gradients</text>
+    {% for y in [36, 60, 84] %}
+      {% set path = "M17 60 C48 60 51 %s 90 %s S132 60 163 60" | format(y, y) %}
+      <path class="rail" d="{{ path }}"></path>
+      <circle cx="90" cy="{{ y }}" r="3.5" class="cached"></circle>
+      <path class="signal" pathLength="1" d="{{ path }}"></path>
+    {% endfor %}
+    <circle class="full" cx="17" cy="60" r="4"></circle>
+    <circle class="full" cx="163" cy="60" r="4"></circle>
+    <circle class="arrival" cx="163" cy="60" r="4"></circle>
+    <text class="caption" x="90" y="105" text-anchor="middle">One solver step</text>
+  </svg>
+</button>
+{% endif %}
+{%- endmacro %}

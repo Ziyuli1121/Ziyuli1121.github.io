@@ -1,6 +1,25 @@
 {% extends 'base.html' %}
-{% block head %}<script type="module" src="/static/jingfei.js"></script>{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="/static/writing.css">
+  <script type="module" src="/static/jingfei.js"></script>
+  <script type="module" src="/static/piano.js"></script>
+{% endblock %}
 {% block content %}
 <h1 class="visually-hidden">{{ title }}</h1>
 <div class="writing">{{ notes }}{{ interests }}</div>
+<template id="piano-controls">
+  <div class="piano" role="group" aria-label="Piano performance by Ziyu Li">
+    <button type="button" class="piano-toggle" aria-label="Play piano recording" aria-controls="piano-audio">
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+        <circle cx="18" cy="18" r="16.5" fill="none" stroke="currentColor"></circle>
+        <path class="play" d="M14.2 11.2 25 18 14.2 24.8Z"></path>
+        <path class="pause" d="M13 12h3.5v12H13zm6.5 0H23v12h-3.5z"></path>
+      </svg>
+    </button>
+    <div class="piano-track">
+      <input type="range" aria-label="Seek in piano recording" min="0" max="189" value="0" step="1">
+    </div>
+    <span class="piano-time" aria-hidden="true"><span class="elapsed">0:00</span> / <span class="duration">3:09</span></span>
+  </div>
+</template>
 {% endblock %}

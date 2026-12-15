@@ -20,7 +20,9 @@
 {%- endmacro %}
 
 {% macro authors(people) -%}
-{% for person in people %}{% if not loop.first %}, {% endif %}{% if person.own %}<strong>{{ person.name }}</strong>{% else %}{{ person.name }}{% endif %}{% if person.mark %}<sup>{{ person.mark }}</sup>{% endif %}{% endfor %}
+{% for person in people -%}
+  <span class="author-name">{% if person.own %}<strong>{{ person.name }}</strong>{% else %}{{ person.name }}{% endif %}{% if person.mark %}<sup>{{ person.mark }}</sup>{% endif %}</span>{{ ", " if not loop.last else "" }}
+{%- endfor %}
 {%- endmacro %}
 
 {% macro news_list(items) -%}

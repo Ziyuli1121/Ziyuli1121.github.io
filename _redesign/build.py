@@ -20,7 +20,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 from PIL import Image, ImageOps
-from pybtex.database import parse_string
+from pybtex.database import BibliographyData, Entry, Person, parse_string
 
 
 HERE = Path(__file__).resolve().parent
@@ -63,6 +63,16 @@ def static_fragment(path, year):
     return metadata, fragment
 
 
+def citation_text(key, entry, authors):
+    """Keep site presentation fields and contribution markers out of exported citations."""
+    keys = ("title", "journal", "booktitle", "year", "volume", "number", "pages",
+            "publisher", "doi", "eprint", "archiveprefix", "primaryclass", "url")
+    fields = {k: entry.fields[k] for k in keys if k in entry.fields}
+    fields["title"] = "{" + fields["title"] + "}"
+    citation = Entry(entry.type, fields=fields, persons={"author": [Person(a["name"]) for a in authors]})
+    return BibliographyData(entries={key: citation}).to_string("bibtex").strip()
+
+
 def publications(owner):
     _, source = frontmatter(ROOT / "_bibliography/papers.bib")
     result = []
@@ -82,15 +92,19 @@ def publications(owner):
         venue = fields.get("venue_display") or " ".join(filter(None, [
             fields.get("journal") or fields.get("booktitle"), fields.get("year")]))
         arxiv = fields.get("arxiv_url") or ("https://arxiv.org/abs/" + fields["arxiv"] if fields.get("arxiv") else "")
+        paper_url = urljoin("/assets/html/", fields["html"]) if fields.get("html") else None
+        doi = "https://doi.org/" + fields["doi"] if fields.get("doi") else None
         links = [(label, url) for label, url in [
-            ("Paper", urljoin("/assets/html/", fields["html"]) if fields.get("html") else None),
+            ("Paper", paper_url),
             ("arXiv", arxiv), ("Code", fields.get("code")), ("Project", fields.get("project")),
-            ("PDF", fields.get("pdf")), ("DOI", "https://doi.org/" + fields["doi"] if fields.get("doi") else "")
+            ("PDF", fields.get("pdf")), ("DOI", doi if not paper_url else None)
         ] if url]
         preview = fields.get("preview", "")
         if preview and not urlsplit(preview).scheme and not preview.startswith("/"):
             preview = "/assets/img/publication_preview/" + preview
         result.append(dict(key=key, title=fields["title"], venue=venue, authors=authors, preview=preview,
+                           url=paper_url or arxiv or fields.get("pdf") or doi, summary=fields.get("summary"),
+                           diagram=fields.get("diagram"), bibtex=citation_text(key, entry, authors),
                            year=fields.get("year", ""), links=links))
     return sorted(result, key=lambda paper: paper["year"], reverse=True)
 

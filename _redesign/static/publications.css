@@ -1,0 +1,76 @@
+.publication-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+.author-key { color: var(--muted); font-size: .77rem; }
+.author-key span { margin-left: .7rem; white-space: nowrap; }
+.publication:has(.diagram) { grid-template-columns: 11.5rem minmax(0, 1fr); }
+.publication { margin-top: 1.35rem; }
+.publication + .publication { margin-top: 1.65rem; }
+.publication h3 { font-size: 1.06rem; font-weight: 500; line-height: 1.37; }
+.publication h3 a { color: inherit; text-decoration: none; }
+.publication h3 a:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; }
+.venue { color: var(--link); font-style: italic; font-size: .9rem; margin-bottom: .15rem; }
+.author-line { font-size: .925rem; margin-top: .28rem; line-height: 1.6; color: var(--muted); }
+.author-name { white-space: nowrap; }
+.author-name strong { color: var(--body); font-weight: 500; }
+.paper-summary { margin-top: .4rem; font-size: .95rem; line-height: 1.5; }
+.publication .resource-links { margin-top: .45rem; }
+.copy-citation {
+  padding: 0; color: var(--link); text-underline-offset: .19em;
+  text-decoration: underline color-mix(in srgb, var(--link) 43%, transparent);
+}
+.copy-citation:hover { text-decoration-color: currentColor; }
+.copy-citation svg { vertical-align: -.14em; }
+.citation-source:not([hidden]) { display: inline; }
+.citation-source summary { display: inline list-item; }
+.citation-source pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+#citation-dialog { width: min(38rem, 94vw); }
+#citation-dialog .close { float: right; }
+#citation-dialog h2 { font-size: 1.15rem; line-height: 2.25rem; }
+#citation-dialog textarea {
+  width: 100%; border: 1px solid var(--line); margin-top: .75rem; padding: .7rem;
+  font: .875rem/1.45 monospace; color: var(--body); resize: vertical;
+}
+
+.diagram { width: 100%; padding: 0; border: 1px solid var(--line); border-radius: .3rem; margin-top: .2rem; }
+.diagram:is(:hover, :focus-visible) { border-color: #a8b8be; }
+.diagram svg { display: block; width: 100%; fill: var(--body); font: 400 11.5px Roboto, sans-serif; }
+.diagram .caption { fill: var(--muted); font-size: 11px; }
+.diagram .guide { stroke: var(--line); stroke-dasharray: 3 3; }
+.diagram .rail { fill: none; stroke: #a8b8be; }
+.diagram .full { fill: var(--link); }
+.diagram .cached { fill: var(--paper); stroke: #a35836; stroke-width: 1.6; }
+.compute-times { transform: translateY(-16px); }
+.reuse-times { transform: translateY(16px); }
+.schedule.is-playing g:is(.compute-times, .reuse-times) { transform: translateY(0); }
+.schedule.is-playing .reuse-times .rail { opacity: 0; }
+.solver .signal, .solver .arrival { fill: none; stroke: var(--link); opacity: 0; }
+.solver .signal { stroke-dasharray: .001 1.1; stroke-linecap: round; stroke-width: 5; }
+.solver .arrival { transform-origin: 163px 60px; }
+.solver.is-playing .rail { stroke: var(--link); }
+@media (prefers-reduced-motion: no-preference) {
+  .compute-times, .reuse-times { transition: transform .62s cubic-bezier(.4,0,.2,1); }
+  .reuse-times .rail { transition: opacity .62s; }
+  .solver .rail { transition: stroke .45s; }
+  .solver.is-playing .signal { animation: gradient-step 1.5s ease-in-out both; }
+  .solver.is-playing .arrival { animation: solver-arrival .65s 1.34s ease-out both; }
+  @keyframes gradient-step {
+    0% { stroke-dashoffset: 0; opacity: 0; }
+    12% { opacity: 1; }
+    43%, 55% { stroke-dashoffset: -.5; }
+    90% { opacity: 1; }
+    100% { stroke-dashoffset: -1; opacity: 0; }
+  }
+  @keyframes solver-arrival {
+    from { transform: scale(1); opacity: .85; }
+    to { transform: scale(2.4); opacity: 0; }
+  }
+}
+@media (min-width: 721px) and (max-width: 890px) {
+  .publication:has(.diagram) { grid-template-columns: 10.25rem minmax(0, 1fr); }
+}
+@media (max-width: 890px) {
+  .publication .resource-links li + li::before { padding-inline: .29rem; }
+}
+@media (max-width: 560px) {
+  .publication .diagram { width: min(100%, 12rem); }
+  .publication h3 { text-wrap: balance; }
+}

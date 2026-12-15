@@ -38,6 +38,7 @@
         </nav>
       </details>
     </header>
+    {% if visitor_map is defined and visitor_map %}<div class="profile-with-map">{% endif %}
     <aside class="profile" aria-label="Profile and contact">
       <a class="portrait" href="/" aria-label="{{ name }} homepage">{{ photo(portrait, name, '(max-width: 720px) 100px, 184px', true) }}</a>
       <div class="identity">
@@ -55,10 +56,11 @@
         </ul>
         <a class="cv-link" href="{{ cv_url }}"><span class="document-icon" aria-hidden="true"></span>CV</a>
       </div>
-      {% if visitor_map is defined and visitor_map %}
-        {{ visitor_map_link(visitor_map, width=200, height=122) }}
-      {% endif %}
     </aside>
+    {% if visitor_map is defined and visitor_map %}
+      {{ visitor_map_link(visitor_map, width=200, height=122) }}
+    </div>
+    {% endif %}
     <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
     <footer class="footer"><span>© {{ year }} {{ name }}</span><a href="#top">Back to top</a></footer>
   </div>

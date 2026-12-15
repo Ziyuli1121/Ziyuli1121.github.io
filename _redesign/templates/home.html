@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
 {% from 'components.html' import authors, news_list, zoom %}
+{% from 'paper-figures.html' import paper_figure %}
+{% block head %}
+  <link rel="stylesheet" href="/static/publications.css">
+  <script type="module" src="/static/publications.js"></script>
+{% endblock %}
 {% block content %}
 <section class="intro">
   <h1>About me</h1>
@@ -7,30 +12,55 @@
 </section>
 {% if papers %}
 <section class="section publications" id="publications" aria-labelledby="publications-heading">
-  <h2 id="publications-heading">Selected publications</h2>
+  <div class="publication-heading">
+    <h2 id="publications-heading">Selected publications</h2>
+    <p class="author-key">* Equal contribution <span>† Corresponding author</span></p>
+  </div>
   {% for paper in papers %}
   <article class="publication" id="{{ paper.key }}">
     <div class="entry-copy">
       <p class="venue">{{ paper.venue }}</p>
-      <h3>{{ paper.title }}</h3>
+      <h3>{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
       {% set remaining_authors = paper.authors|length - author_limit %}
       <div class="author-line">
-        {% if remaining_authors > 0 %}
+        {% if remaining_authors > 1 %}
         <span class="author-preview">{{ authors(paper.authors[:author_limit]) }}, </span>
         <details class="more-authors">
-          <summary><span class="when-closed">{{ remaining_authors }} more {{ 'author' if remaining_authors == 1 else 'authors' }}</span><span class="when-open">Show fewer authors</span></summary>
+          <summary><span class="when-closed">{{ remaining_authors }} more authors</span><span class="when-open">Show fewer authors</span></summary>
           <p>{{ authors(paper.authors) }}</p>
         </details>
         {% else %}
         {{ authors(paper.authors) }}
         {% endif %}
       </div>
-      {% if paper.links %}<ul class="resource-links" aria-label="Publication resources">{% for label, link in paper.links %}<li><a href="{{ link }}">{{ label }}</a></li>{% endfor %}</ul>{% endif %}
+      {% if paper.summary %}<p class="paper-summary">{{ paper.summary }}</p>{% endif %}
+      <ul class="resource-links" aria-label="Publication resources">
+        {% for label, link in paper.links %}<li><a href="{{ link }}">{{ label }}</a></li>{% endfor %}
+        {% if paper.diagram and paper.image %}
+        <li><a href="{{ paper.image.src }}" data-zoom="{{ paper.title }}" aria-label="Enlarge original figure for {{ paper.title }}">Figure</a></li>
+        {% endif %}
+        <li>
+          <button type="button" class="copy-citation" aria-label="Copy BibTeX for {{ paper.title }}" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="9" rx="1.4"></rect><path d="M3.5 10H3a1.4 1.4 0 0 1-1.4-1.4V3A1.4 1.4 0 0 1 3 1.6h5.6A1.4 1.4 0 0 1 10 3v.5"></path></svg>
+            <span aria-live="polite">BibTeX</span>
+          </button>
+          <details class="citation-source"><summary>BibTeX</summary><pre>{{ paper.bibtex }}</pre></details>
+        </li>
+      </ul>
     </div>
-    {% if paper.image %}<div class="paper-figure">{{ zoom(paper.image, paper.title, '(max-width: 560px) 46vw, 174px', true) }}</div>{% endif %}
+    {% if paper.diagram %}
+      {{ paper_figure(paper.diagram) }}
+    {% elif paper.image %}
+      <div class="paper-figure">{{ zoom(paper.image, paper.title, '(max-width: 560px) 46vw, 174px', true) }}</div>
+    {% endif %}
   </article>
   {% endfor %}
 </section>
+<dialog id="citation-dialog" aria-labelledby="citation-heading">
+  <button type="button" class="close" data-close aria-label="Close citation">×</button>
+  <h2 id="citation-heading">Copy BibTeX</h2>
+  <textarea readonly rows="10" aria-labelledby="citation-heading"></textarea>
+</dialog>
 {% endif %}
 {% if news %}
 <section class="section" aria-labelledby="news-heading">

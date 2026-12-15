@@ -8,23 +8,19 @@ nav_order: 3
 ---
 
 <section class="interests-section">
-  <h2>Interests</h2>
-  <p class="interests-section__intro">A few things outside research.</p>
   <details class="interests-more">
     <summary>
-      <span class="interests-more__label interests-more__label--closed">More</span>
-      <span class="interests-more__label interests-more__label--open">Show less</span>
-      <span class="interests-more__chevron" aria-hidden="true"></span>
+      <h2>Interests<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+        <path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg></h2>
     </summary>
     <div class="interests-more__content">
 
       <p>I have been playing the piano for over <span id="piano-years">{{ site.time | date: "%Y" | minus: 2009 }}</span> years. My favorite pianist is the legendary <a href="https://www.youtube.com/watch?v=5V8XazLfPWk" target="_blank" rel="external nofollow noopener">Martha Argerich</a>. I am also inspired by contemporary composer <a href="https://www.youtube.com/watch?v=lwpR1_7RDZA" target="_blank" rel="external nofollow noopener">Andy Zhan</a>.</p>
 
-      <p>Feel free to listen to me play one of my favorite piano pieces.</p>
+      <p>Here’s a recording of me playing one of my favorite pieces.</p>
       <div class="audio-player">
-        <p class="audio-player__title"></p>
-        <audio id="piano-audio" controls preload="none" controlslist="nodownload" src="{{ '/assets/audio/piano.mp3' | relative_url }}">
-          <source src="{{ '/assets/audio/piano.mp3' | relative_url }}" type="audio/mpeg">
+        <audio id="piano-audio" aria-label="Piano performance by Ziyu Li" controls preload="none" controlslist="nodownload" src="{{ '/assets/audio/piano.mp3' | relative_url }}">
           Your browser does not support the audio element.
         </audio>
       </div>
@@ -33,7 +29,7 @@ nav_order: 3
 
       <p>My favorite poet is Luo Yihe (骆一禾).</p>
 
-      <p>My favorite movie is Kaili Blues (路边野餐). Feel free to watch <a href="https://weibo.com/tv/show/1034:4669011594772597?from=old_pc_videoshow&mark_id=999_reallog_mark_ad%3A999%7CWeiboADNatural" target="_blank" rel="external nofollow noopener">A short clip appreciation</a> I made for this film four years ago.</p>
+      <p>My favorite film is <a href="{{ '/blogs/kaili-blues-poetry/' | relative_url }}" aria-label="Kaili Blues (路边野餐), poems from the film">Kaili Blues (路边野餐)</a>. I made <a href="https://weibo.com/tv/show/1034:4669011594772597?from=old_pc_videoshow&mark_id=999_reallog_mark_ad%3A999%7CWeiboADNatural" target="_blank" rel="external nofollow noopener">this short tribute</a> to it four years ago.</p>
 
       <p>I reached Master rank (about the top 0.5%) on League of Legends.</p>
 
@@ -95,33 +91,16 @@ nav_order: 3
     line-height: 1.2;
     margin-bottom: 0.35rem;
   }
-  .interests-section__intro {
-    color: var(--global-text-color-light);
-    margin-bottom: 0.65rem;
-  }
-  .interests-more {
-    margin-top: 0;
-  }
   .interests-more > summary {
-    align-items: center;
-    border: 1px solid var(--global-theme-color);
-    border-radius: 6px;
-    color: var(--global-theme-color);
     cursor: pointer;
-    display: inline-flex;
-    font-weight: 400;
-    gap: 0.45rem;
-    line-height: 1.1;
     list-style: none;
-    list-style-type: none;
-    outline: none;
-    padding: 0.42rem 0.8rem;
-    transition: all 0.2s ease;
-    user-select: none;
     width: fit-content;
   }
-  .interests-more > summary:focus {
-    outline: none;
+  .interests-more > summary h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
   }
   .interests-more > summary:focus-visible {
     outline: 1px solid currentColor;
@@ -130,35 +109,11 @@ nav_order: 3
   .interests-more > summary::-webkit-details-marker {
     display: none;
   }
-  .interests-more > summary::marker {
-    content: "";
-    display: none;
-    font-size: 0;
+  .interests-more[open] > summary svg {
+    transform: rotate(180deg);
   }
-  .interests-more__label--open {
-    display: none;
-  }
-  .interests-more[open] .interests-more__label--closed {
-    display: none;
-  }
-  .interests-more[open] .interests-more__label--open {
-    display: inline;
-  }
-  .interests-more__chevron {
-    border-bottom: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    display: inline-block;
-    height: 0.45rem;
-    transform: rotate(45deg) translateY(-2px);
-    transition: transform 0.2s ease;
-    width: 0.45rem;
-  }
-  .interests-more[open] .interests-more__chevron {
-    transform: rotate(225deg) translateY(-1px);
-  }
-  .interests-more > summary:hover {
-    background-color: var(--global-theme-color);
-    color: white;
+  .interests-more > summary:hover h2 {
+    color: var(--global-theme-color);
   }
   .interests-more__content {
     margin-top: 0.8rem;

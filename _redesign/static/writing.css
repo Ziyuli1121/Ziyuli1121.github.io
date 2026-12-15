@@ -1,0 +1,47 @@
+.interests-more > summary { list-style: none; padding-block: .575rem; margin-block: -.575rem; }
+.interests-more > summary::-webkit-details-marker { display: none; }
+.interests-more > summary h2 { display: flex; align-items: center; gap: .5rem; }
+.interests-more > summary svg { color: var(--muted); }
+.interests-more > summary:is(:hover, :focus-visible) :is(h2, svg) { color: var(--link); }
+.interests-more[open] > summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .interests-more > summary svg { transition: transform .18s ease; }
+}
+.interests-more__content { max-width: 42rem; }
+.piano { display: flex; align-items: center; gap: .85rem; width: min(100%, 30rem); }
+.piano-toggle { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; color: var(--link); }
+.piano-toggle svg { fill: currentColor; }
+.piano-toggle:hover circle { fill: var(--wash); }
+.piano:not(.playing) .pause, .piano.playing .play { display: none; }
+.piano-track { position: relative; height: 44px; flex: 1; min-width: 0; }
+.piano-track::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
+  background: linear-gradient(to right, var(--link) var(--played, 0%), #9eb3ba var(--played, 0%));
+  -webkit-mask: url("piano-wave.svg") center / 100% 100% no-repeat;
+  mask: url("piano-wave.svg") center / 100% 100% no-repeat;
+}
+.piano-track input {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.piano-track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 32px;
+  background: var(--link);
+}
+.piano-track input::-moz-range-thumb { width: 2px; height: 32px; border: none; background: var(--link); }
+.piano-time { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.piano-time .elapsed { color: var(--link); }
+@media (max-width: 400px) {
+  .piano { gap: .5rem; }
+}

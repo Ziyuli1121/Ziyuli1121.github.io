@@ -12,14 +12,12 @@
 </section>
 {% if papers %}
 <section class="section publications" id="publications" aria-labelledby="publications-heading">
-  <div class="publication-heading">
-    <h2 id="publications-heading">Selected publications</h2>
-    <p class="author-key">* Equal contribution <span>† Corresponding author</span></p>
-  </div>
+  <h2 id="publications-heading">Selected publications</h2>
   {% for paper in papers %}
   <article class="publication" id="{{ paper.key }}">
     <div class="entry-copy">
-      <p class="venue">{{ paper.venue }}</p>
+      {% set venue, _, year = paper.venue.rpartition(' ') %}
+      <p class="venue">{% if venue and year == paper.year %}{{ venue }} <time datetime="{{ year }}">{{ year }}</time>{% else %}{{ paper.venue }}{% endif %}</p>
       <h3>{% if paper.url %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
       {% set remaining_authors = paper.authors|length - author_limit %}
       <div class="author-line">
@@ -41,9 +39,16 @@
         {% endif %}
         <li>
           <button type="button" class="copy-citation" aria-label="Copy BibTeX for {{ paper.title }}" hidden>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="9" rx="1.4"></rect><path d="M3.5 10H3a1.4 1.4 0 0 1-1.4-1.4V3A1.4 1.4 0 0 1 3 1.6h5.6A1.4 1.4 0 0 1 10 3v.5"></path></svg>
-            <span aria-live="polite">BibTeX</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <g class="copy-icon">
+                <rect x="5.5" y="5.5" width="8.5" height="9" rx="1.4"></rect>
+                <path d="M3.5 10H3a1.4 1.4 0 0 1-1.4-1.4V3A1.4 1.4 0 0 1 3 1.6h5.6A1.4 1.4 0 0 1 10 3v.5"></path>
+              </g>
+              <path class="check-icon" d="M2.5 8.2 6.2 12 13.5 4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            BibTeX
           </button>
+          <span class="visually-hidden" role="status"></span>
           <details class="citation-source"><summary>BibTeX</summary><pre>{{ paper.bibtex }}</pre></details>
         </li>
       </ul>
@@ -55,6 +60,7 @@
     {% endif %}
   </article>
   {% endfor %}
+  <div class="author-key" role="note"><span>* Equal contribution</span> <span>† Corresponding author</span></div>
 </section>
 <dialog id="citation-dialog" aria-labelledby="citation-heading">
   <button type="button" class="close" data-close aria-label="Close citation">×</button>

@@ -58,7 +58,7 @@ def static_fragment(path, year):
     source = re.sub(r"""\{\{\s*site\.time\s*\|\s*date:\s*["']%Y["']\s*\|\s*minus:\s*(\d+)\s*\}\}""",
                     lambda match: str(year - int(match[1])), source)
     fragment = BeautifulSoup(as_html(source), "html.parser")
-    for element in fragment.select("style, script"):
+    for element in fragment.select("style, script, .interests-more > summary svg"):
         element.decompose()
     return metadata, fragment
 
@@ -222,6 +222,9 @@ def render_site(output):
         destination.parent.mkdir(parents=True, exist_ok=True)
         html = env.get_template(template).render(url=url, title=title, active=active, **context)
         document = BeautifulSoup(html, "html.parser")
+        for heading in document.select(".article > h1, .blog-title"):
+            if heading.get_text(strip=True).startswith("《"):
+                heading["class"] = [*heading.get("class", []), "opening-bracket"]
         external = config["external_links"]
         for anchor in document.select("a[href]"):
             link = urlsplit(anchor["href"])

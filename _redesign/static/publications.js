@@ -19,7 +19,7 @@ for (const figure of document.querySelectorAll(".publication .diagram")) {
 
 const fallback = document.getElementById("citation-dialog");
 for (const button of document.querySelectorAll(".copy-citation")) {
-  const label = button.querySelector("span");
+  const status = button.parentElement.querySelector('[role="status"]');
   const source = button.parentElement.querySelector(".citation-source");
   const citation = source.querySelector("pre").textContent;
   let restore;
@@ -28,9 +28,13 @@ for (const button of document.querySelectorAll(".copy-citation")) {
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(citation);
-      label.textContent = "Copied";
+      button.classList.add("is-copied");
+      status.textContent = "Copied";
       clearTimeout(restore);
-      restore = setTimeout(() => { label.textContent = "BibTeX"; }, 1800);
+      restore = setTimeout(() => {
+        button.classList.remove("is-copied");
+        status.textContent = "";
+      }, 1800);
     } catch {
       // Clipboard writes may be disabled, including on non-HTTPS previews.
       const text = fallback.querySelector("textarea");

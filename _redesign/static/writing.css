@@ -3,15 +3,23 @@
 .notes-year + .blogs-list th { width: clamp(4.1rem, 8vw, 5rem) !important; }
 .blogs-list .blog-title { color: var(--ink); font-size: 1.055rem; text-decoration: none; text-wrap: pretty; }
 .blogs-list .blog-title:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; }
-.interests-more > summary { list-style: none; padding-block: .575rem; margin-block: -.575rem; }
-.interests-more > summary::-webkit-details-marker { display: none; }
-.interests-more > summary h2 { display: flex; align-items: center; gap: .5rem; }
-.interests-more > summary svg { color: var(--muted); }
-.interests-more > summary:is(:hover, :focus-visible) :is(h2, svg) { color: var(--link); }
-.interests-more[open] > summary svg { transform: rotate(180deg); }
-@media (prefers-reduced-motion: no-preference) {
-  .interests-more > summary svg { transition: transform .18s ease; }
+.blog-title[type="application/pdf"]::after {
+  content: "PDF"; display: inline-block; margin-inline-start: .55rem;
+  font-size: .71rem; letter-spacing: .06em; color: var(--subtle); vertical-align: .12em;
 }
+/* Include the arrow in the focus outline without making the title wrap sooner. */
+.blog-title[rel~="external"] { padding-inline-end: 1em; margin-inline-end: -1em; }
+.blog-title[rel~="external"]::after {
+  content: "↗" / ""; display: inline-block; width: 0; opacity: 0;
+  transform: translateX(.24em); font-size: .8em;
+}
+.blog-title[rel~="external"]:is(:hover, :focus-visible)::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .blog-title[rel~="external"]::after { transition: opacity .15s ease; }
+}
+.interests-more > summary { padding-block: .575rem; margin-block: -.575rem; color: var(--muted); }
+.interests-more > summary:is(:hover, :focus-visible) { color: var(--link); text-decoration: none; }
+.interests-more > summary:is(:hover, :focus-visible) h2 { color: inherit; }
 .interests-more__content { max-width: 42rem; }
 .piano { display: flex; align-items: center; gap: .85rem; width: min(100%, 30rem); }
 .piano-toggle { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; color: var(--link); }

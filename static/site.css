@@ -122,8 +122,11 @@ summary:is(:hover, :focus-visible) { text-decoration: underline; text-underline-
 .dated-list time, .date, .notes-section th { color: var(--muted); font-size: .88rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 .news-date { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .news-date:hover { text-decoration: underline; }
-.news-scroll { max-height: 17rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.quote { margin-top: 2.1rem; color: var(--muted); font-size: 1rem; }
+.quote {
+  margin-top: calc(var(--section-gap) + .75rem);
+  font: italic 1rem/1.6 var(--serif); text-wrap: balance;
+  color: color-mix(in srgb, var(--muted) 93%, var(--paper));
+}
 .visitor-map-link { display: block; width: min(100%, 30rem); }
 .visitor-map-link img { width: 100%; height: auto; border-radius: .25rem; }
 .visitor-map-page { padding: 1rem; }
@@ -202,7 +205,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .contact-links a { width: 2.75rem; height: 2.75rem; }
   .inner .profile { display: none; }
   main { flex: 1; margin-top: 1.3rem; }
-  .news-scroll { max-height: none; overflow: visible; }
   .footer { margin-top: 1.8rem; column-gap: .85rem; }
 }
 @media (max-width: 890px) {

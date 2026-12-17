@@ -1,17 +1,19 @@
-.publication-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
-.author-key { color: var(--muted); font-size: .77rem; }
-.author-key span { margin-left: .7rem; white-space: nowrap; }
+.author-key {
+  display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: 1.2rem;
+  color: var(--muted); font-size: .79rem;
+}
 .publication h3 a { color: inherit; text-decoration: none; }
 .publication h3 a:is(:hover, :focus-visible) { color: var(--link); text-decoration: underline; }
 .venue { color: var(--link); font-weight: 500; }
-.author-line { font-size: .925rem; margin-top: .28rem; line-height: 1.6; color: var(--muted); }
+.venue time { margin-left: .12em; color: var(--subtle); font-weight: 400; }
+.author-line { font-size: .925rem; margin-top: .28rem; line-height: 1.6; color: var(--subtle); }
 .author-name { white-space: nowrap; }
-.author-name strong { color: var(--body); font-weight: 500; }
+.author-name strong { color: var(--ink); font-weight: 600; }
 .paper-summary { margin-top: .4rem; font-size: .95rem; line-height: 1.5; text-wrap: pretty; }
 .copy-citation { padding: 0; color: var(--link); }
 .copy-citation svg { vertical-align: -.14em; }
+.copy-citation:not(.is-copied) .check-icon, .copy-citation.is-copied .copy-icon { display: none; }
 .citation-source:not([hidden]) { display: inline; }
-.citation-source summary { display: inline list-item; }
 .citation-source pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
 #citation-dialog { width: min(38rem, 94vw); }
 #citation-dialog .close { float: right; }
@@ -57,4 +59,5 @@
 }
 @media (max-width: 560px) {
   .publication h3 { text-wrap: balance; }
+  .author-line { font-size: .9rem; text-wrap: balance; }
 }

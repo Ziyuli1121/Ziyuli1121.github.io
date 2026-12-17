@@ -65,7 +65,7 @@
 {% if news %}
 <section class="section" aria-labelledby="news-heading">
   <div class="section-heading"><h2 id="news-heading">News</h2><a class="section-link" href="/news/">All news</a></div>
-  <div class="news-scroll" {% if news|length > 3 %}tabindex="0" role="region" aria-label="Recent news, scroll for more"{% endif %}>{{ news_list(news) }}</div>
+  {{ news_list(news) }}
 </section>
 {% endif %}
 {% if quote %}<p class="quote">{{ quote }}</p>{% endif %}

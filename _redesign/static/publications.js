@@ -1,10 +1,19 @@
-for (const figure of document.querySelectorAll(".diagram")) {
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+for (const figure of document.querySelectorAll(".publication .diagram")) {
+  const title = figure.closest(".publication").querySelector("h3 a");
   function play() {
     if (figure.classList.contains("is-playing")) return;
     figure.classList.add("is-playing");
     setTimeout(() => figure.classList.remove("is-playing"), 2070);
   }
-  figure.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") play(); });
+  function preview(event) {
+    if (reducedMotion.matches || event.pointerType === "touch") return;
+    if (event.type === "focus" && !event.target.matches(":focus-visible")) return;
+    play();
+  }
+  title?.addEventListener("pointerenter", preview);
+  title?.addEventListener("focus", preview);
+  figure.addEventListener("pointerenter", preview);
   figure.addEventListener("click", play);
 }
 

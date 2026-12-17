@@ -209,7 +209,7 @@ def render_site(output):
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(),
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.globals.update(name=name, contacts=contacts, cv_url=cv_url, nav=NAV,
-                       origin=origin, portrait=portrait, year=year, lang=config["lang"], icon=config["icon"],
+                       origin=origin, portrait=portrait, year=year, lang=config["lang"],
                        description="Ziyu Li is a PhD student at CUHK researching multimodal generative modeling and reinforcement learning.")
     env.filters["local_url"] = local_url
     routes = []
